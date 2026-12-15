@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ac · Alexis Celis</title>
+<meta name="claude:search" content="An interactive command-line terminal that presents a software engineer's profile. Visitors type short ac commands, or click them in a list, to print info, experience, education, stack, languages and contact links. Black terminal window with green accents, in English and Spanish.">
+<meta name="description" content="Alexis Celis, Software Engineer and Backend Developer. Interactive terminal profile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--win:#000;--line:#1f1f1f;--ink:#e6e6e6;--dim:#9a9a9a;--key:#6b6b6b;--acc:#39d353}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:clip;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+main{max-width:980px;margin:0 auto;padding:clamp(16px,4vw,48px) clamp(12px,3vw,24px);display:flex;flex-direction:column;gap:16px;min-height:100%}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+header b{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:8px 14px;min-height:20px;font-size:13px;color:var(--dim)}
+.lang button[aria-pressed=true]{background:#111;color:var(--acc)}
+.lang button:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.win{background:var(--win);border:1px solid #262626;border-radius:12px;display:flex;flex-direction:column;flex:1;min-height:480px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);position:relative}
+.bar i{width:12px;height:12px;border-radius:50%;display:block}
+.bar span{position:absolute;left:0;right:0;text-align:center;color:var(--key);font-size:13px;pointer-events:none}
+.cmds{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+.cmds small{color:var(--key);font-size:13px;margin-right:4px}
+.chip{all:unset;cursor:pointer;font-size:13px;padding:6px 10px;border:1px solid #2a2a2a;border-radius:6px;color:var(--ink);background:#0b0b0b}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.out{flex:1;overflow-y:auto;padding:16px 20px 8px;max-height:70vh}
+.out p{margin:0;white-space:pre-wrap;word-break:break-word}
+.p{color:var(--acc)}.p em{font-style:normal;color:var(--key)}
+.k{color:var(--key);display:inline-block;width:11ch}
+.d{color:var(--dim)}.a{color:var(--acc)}.b{font-weight:700}
+.gap{height:10px}
+form{display:flex;align-items:center;gap:0;padding:6px 20px 18px}
+form label{white-space:nowrap}
+input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;font-size:16px;caret-color:var(--acc);padding:6px 0 6px 1ch}
+footer{color:var(--key);font-size:12px;text-align:center}
+@media(max-width:600px){body{font-size:13px}.k{width:10ch}.out{max-height:60vh}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><b>Alexis Celis</b> · <span id="sub">Software Engineer · Backend Developer</span></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="en" type="button">EN</button><button id="es" type="button">ES</button>
+    </div>
+  </header>
+
+  <section class="win" aria-label="Terminal">
+    <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>alexiscelis-dev — zsh</span></div>
+    <div class="cmds" id="cmds"></div>
+    <div class="out" id="out" aria-live="polite"></div>
+    <form id="f" autocomplete="off">
+      <label for="in" class="p">alexiscelis-dev<em>:~$</em></label>
+      <input id="in" spellcheck="false" autocapitalize="off" aria-label="Command">
+    </form>
+  </section>
+
+  <footer><a href="https://github.com/alexiscelis-dev">github.com/alexiscelis-dev</a></footer>
+</main>
+
+<script>
+{
+const T = {
+  en: {
+    sub: 'Software Engineer · Backend Developer',
+    chips: 'Commands',
+    hint: 'Type a command or click one above. Try ac info.',
+    nf: c => `command not found: ${c}. Type ac help to see the commands.`,
+    help: [
+      ['ac info', 'who I am'], ['ac now', 'what I am working on'], ['ac exp', 'work experience'],
+      ['ac edu', 'education'], ['ac awards', 'awards'], ['ac stack', 'tech stack'],
+      ['ac langs', 'languages'], ['ac social', 'where to find me'], ['ac hire', 'work with me'],
+      ['ac --version', 'version'], ['ac lang es', 'cambiar a español'], ['clear', 'clear the screen'],
+    ],
+    info: [['name', 'Alexis Celis'], ['role', 'Software Engineer · Backend Developer'], ['location', 'La Piedad, Michoacán, MX']],
+    now: [['working', 'Full Stack Developer @ Aura Móvil'], ['building', 'multi-tenant ride-hailing SaaS for taxi companies'],
+          ['', 'driver app, passenger app and web admin per company'], ['', 'real-time trips, live GPS, chat, row-level security']],
+    exp: [['2025-now', 'Aura Móvil', 'full stack developer'], ['2025-2026', 'Master Tires', 'PM / backend developer'], ['2024-2025', 'ENJOIT Consulting', 'jr. SAP ABAP analyst']],
+    edu: [['school', 'Tecnológico Nacional de México, Campus La Piedad', ''], ['degree', 'Computer Systems Engineering', '2020-2024'],
+          ['award', '1st place INNOVATEC 2023', 'local stage · regional participation'], ['project', 'BASPAGPS', 'remote vehicle monitoring and detection with GPS and a microcontroller']],
+    awards: [['2023', '1st place INNOVATEC', 'local stage · BASPAGPS, GPS vehicle monitoring']],
+    langs: [['spanish', 'native'], ['english', 'intermediate-advanced']],
+    email: 'email',
+    hire: 'Want to build something together? ',
+  },
+  es: {
+    sub: 'Ingeniero de Software · Desarrollador Backend',
+    chips: 'Comandos',
+    hint: 'Escribe un comando o da clic en uno de arriba. Prueba ac info.',
+    nf: c => `comando no encontrado: ${c}. Escribe ac help para ver los comandos.`,
+    help: [
+      ['ac info', 'quién soy'], ['ac now', 'en qué trabajo ahora'], ['ac exp', 'experiencia'],
+      ['ac edu', 'educación'], ['ac awards', 'premios'], ['ac stack', 'tecnologías'],
+      ['ac langs', 'idiomas'], ['ac social', 'dónde encontrarme'], ['ac hire', 'trabajemos juntos'],
+      ['ac --version', 'versión'], ['ac lang en', 'switch to English'], ['clear', 'limpiar la pantalla'],
+    ],
+    info: [['nombre', 'Alexis Celis'], ['rol', 'Ingeniero de Software · Backend'], ['ubicación', 'La Piedad, Michoacán, MX']],
+    now: [['trabajo', 'Desarrollador Full Stack @ Aura Móvil'], ['proyecto', 'SaaS multi-tenant de transporte para taxis'],
+          ['', 'app de conductor, app de pasajero y panel web por empresa'], ['', 'viajes en tiempo real, GPS en vivo, chat, seguridad por fila']],
+    exp: [['2025-hoy', 'Aura Móvil', 'desarrollador full stack'], ['2025-2026', 'Master Tires', 'PM / desarrollador backend'], ['2024-2025', 'ENJOIT Consulting', 'analista SAP ABAP jr.']],
+    edu: [['escuela', 'Tecnológico Nacional de México, Campus La Piedad', ''], ['carrera', 'Ingeniería en Sistemas Computacionales', '2020-2024'],
+          ['premio', '1er lugar INNOVATEC 2023', 'etapa local · participación regional'], ['proyecto', 'BASPAGPS', 'monitoreo y detección remota de vehículos con GPS y microcontrolador']],
+    awards: [['2023', '1er lugar INNOVATEC', 'etapa local · BASPAGPS, monitoreo vehicular con GPS']],
+    langs: [['español', 'nativo'], ['inglés', 'intermedio-avanzado']],
+    email: 'correo',
+    hire: '¿Construimos algo juntos? ',
+  },
+};
+const SOCIAL = [
+  ['github', 'github.com/alexiscelis-dev', 'https://github.com/alexiscelis-dev'],
+  ['linkedin', 'linkedin.com/in/alexis-celis-dev', 'https://www.linkedin.com/in/alexis-celis-dev'],
+  ['web', 'cireon.com.mx', 'https://cireon.com.mx/'],
+  ['@', 'alexiscelis.dev@gmail.com', 'mailto:alexiscelis.dev@gmail.com'],
+];
+const STACK = ['java  spring-boot  spring-security  jpa  postgresql  supabase  mysql', 'react-native  typescript  firebase  pusher  aws  sap-abap'];
+const CHIPS = ['help', 'info', 'now', 'exp', 'edu', 'awards', 'stack', 'langs', 'social', 'hire'];
+
+const out = document.getElementById('out'), inp = document.getElementById('in'), form = document.getElementById('f');
+const hist = []; let hi = 0;
+let lang = 'en';
+try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ac-lang') || (navigator.language || '').slice(0, 2); } catch (e) {}
+if (!T[lang]) lang = 'en';
+
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const line = (...parts) => { const p = el('p'); parts.forEach(x => p.append(x)); out.append(p); return p; };
+const kv = (k, v, d) => line(el('span', 'k', k), el('span', '', v), ...(d ? [el('span', 'd', '  ' + d)] : []));
+const gap = () => out.append(el('div', 'gap'));
+
+function prompt(cmd) {
+  const p = el('span', 'p', 'alexiscelis-dev'); p.append(el('em', '', ':~$ '));
+  line(p, el('span', '', cmd));
+}
+
+const RUN = {
+  help: t => t.help.forEach(([c, d]) => line(el('span', 'a', c.padEnd(15)), el('span', 'd', d))),
+  '--version': () => line(el('span', '', 'ac 1.0.0'), el('span', 'd', lang === 'es' ? '  · CLI de Alexis Celis' : '  · Alexis Celis CLI')),
+  info: t => t.info.forEach(r => kv(...r)),
+  now: t => t.now.forEach(r => kv(...r)),
+  exp: t => t.exp.forEach(([y, n, r]) => line(el('span', 'k', y), el('span', 'b', n), el('span', 'd', '  ' + r))),
+  edu: t => t.edu.forEach(([y, n, r]) => line(el('span', 'k', y), el('span', 'b', n), ...(r ? [el('span', 'd', '  ' + r)] : []))),
+  awards: t => t.awards.forEach(([y, n, r]) => line(el('span', 'k', y), el('span', 'b', n), el('span', 'd', '  ' + r))),
+  stack: () => STACK.forEach(s => line(el('span', 'a', s))),
+  langs: t => t.langs.forEach(r => kv(...r)),
+  social: t => SOCIAL.forEach(([k, label, href]) => {
+    const a = el('a', '', label); a.href = href; a.target = '_blank'; a.rel = 'noopener';
+    line(el('span', 'k', k === '@' ? t.email : k), a);
+  }),
+  hire: t => { const a = el('a', '', 'alexiscelis.dev@gmail.com'); a.href = 'mailto:alexiscelis.dev@gmail.com'; line(el('span', '', t.hire), a); },
+};
+
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem('ac-lang', l); } catch (e) {}
+  document.documentElement.lang = l;
+  document.getElementById('sub').textContent = T[l].sub;
+  document.getElementById('en').setAttribute('aria-pressed', l === 'en');
+  document.getElementById('es').setAttribute('aria-pressed', l === 'es');
+  const c = document.getElementById('cmds'); c.textContent = '';
+  c.append(el('small', '', T[l].chips));
+  CHIPS.forEach(name => { const b = el('button', 'chip', 'ac ' + name); b.type = 'button'; b.onclick = () => { exec('ac ' + name); inp.focus({ preventScroll: true }); }; c.append(b); });
+  inp.placeholder = T[l].hint;
+}
+
+function exec(raw) {
+  const cmd = raw.trim().replace(/\s+/g, ' ');
+  if (out.childElementCount) gap();
+  prompt(cmd);
+  if (cmd) { hist.push(cmd); hi = hist.length; }
+  if (!cmd) return;
+  if (cmd === 'clear' || cmd === 'ac clear') { out.textContent = ''; return; }
+  const parts = cmd.replace(/^ac\s*/, '').split(' ');
+  const name = parts[0] || 'help';
+  if (name === 'lang' && T[parts[1]]) { setLang(parts[1]); RUN.help(T[lang]); }
+  else if (RUN[name]) RUN[name](T[lang]);
+  else line(el('span', 'd', T[lang].nf(cmd)));
+  out.scrollTop = out.scrollHeight;
+}
+
+form.addEventListener('submit', e => { e.preventDefault(); exec(inp.value); inp.value = ''; });
+inp.addEventListener('keydown', e => {
+  if (e.key === 'ArrowUp' && hi > 0) { hi--; inp.value = hist[hi]; e.preventDefault(); }
+  else if (e.key === 'ArrowDown') { hi = Math.min(hist.length, hi + 1); inp.value = hist[hi] || ''; e.preventDefault(); }
+  else if (e.key === 'Tab') {
+    const v = inp.value.replace(/^ac\s*/, '');
+    const all = ['--version', 'lang', 'clear', ...CHIPS];
+    const m = all.filter(c => c.startsWith(v));
+    if (m.length === 1) inp.value = 'ac ' + m[0] + (m[0] === 'lang' ? ' ' : '');
+    e.preventDefault();
+  }
+});
+document.getElementById('en').onclick = () => { setLang('en'); exec('ac help'); };
+document.getElementById('es').onclick = () => { setLang('es'); exec('ac help'); };
+document.querySelector('.win').addEventListener('click', e => { if (!e.target.closest('a,button') && !getSelection().toString()) inp.focus({ preventScroll: true }); });
+
+setLang(lang);
+// type the first command so visitors see how it works
+const first = 'ac help'; let i = 0;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick = () => { if (i <= first.length) { inp.value = first.slice(0, i++); setTimeout(tick, reduce ? 0 : 70); } else { exec(first); inp.value = ''; inp.focus({ preventScroll: true }); } };
+setTimeout(tick, reduce ? 0 : 400);
+}
+</script>
+</body>
+</html>
