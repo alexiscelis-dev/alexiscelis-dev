@@ -1,0 +1,125 @@
+<p align="right"><sub><a href="https://github.com/alexiscelis-dev">English</a> &nbsp;·&nbsp; <b>Español</b></sub></p>
+
+<p align="center">
+  <img src="./assets/terminal-es.svg" alt="Alexis Celis · Software Engineer · Backend Developer" width="100%"/>
+</p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/alexis-celis-dev"><img src="https://img.shields.io/badge/LinkedIn-alexis--celis--dev-0d0d0d?style=flat-square&labelColor=000000&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iIzM5RDM1MyIgZD0iTTIwLjQ1IDIwLjQ1aC0zLjU1di01LjU3YzAtMS4zMy0uMDMtMy4wNC0xLjg1LTMuMDQtMS44NiAwLTIuMTQgMS40NS0yLjE0IDIuOTR2NS42N0g5LjM1VjloMy40MXYxLjU2aC4wNWMuNDgtLjkgMS42NC0xLjg1IDMuMzctMS44NSAzLjYgMCA0LjI3IDIuMzcgNC4yNyA1LjQ2djYuMjh6TTUuMzQgNy40M2EyLjA2IDIuMDYgMCAxIDEgMC00LjEyIDIuMDYgMi4wNiAwIDAgMSAwIDQuMTJ6TTcuMTIgMjAuNDVIMy41NlY5aDMuNTZ2MTEuNDV6Ii8%2BPC9zdmc%2B" alt="LinkedIn"/></a>
+  <a href="mailto:alexiscelis.dev@gmail.com"><img src="https://img.shields.io/badge/Email-alexiscelis.dev%40gmail.com-0d0d0d?style=flat-square&labelColor=000000&logo=gmail&logoColor=39D353" alt="Email"/></a>
+  <a href="https://cireon.com.mx/"><img src="https://img.shields.io/badge/Web-cireon.com.mx-0d0d0d?style=flat-square&labelColor=000000&logo=googlechrome&logoColor=39D353" alt="Website"/></a>
+</p>
+
+<br/>
+
+Soy desarrollador backend de La Piedad, Michoacán. Trabajo sobre todo con **Java y Spring Boot**, **PostgreSQL / Supabase** y **React Native**, y me gusta la parte del sistema que no se ve: modelos de datos, control de acceso y los servicios que conectan todo.
+
+Hoy formo parte del equipo que construye **Aura Móvil**, una plataforma multi-tenant de transporte para empresas de taxis. Antes lideré el backend de un sistema de gestión de clientes para un negocio de servicio automotriz, y pasé un año en proyectos de SAP S/4HANA como practicante ABAP.
+
+<br/>
+
+## Stack
+
+<p>
+  <img src="https://skillicons.dev/icons?i=java,spring,hibernate,postgres,supabase,mysql,firebase,ts,react,nodejs,aws,git&theme=dark" alt="Java, Spring, Hibernate, PostgreSQL, Supabase, MySQL, Firebase, TypeScript, React, Node.js, AWS, Git"/>
+</p>
+
+<table>
+  <tr>
+    <td width="160"><sub><b>BACKEND</b></sub></td>
+    <td>Java · Spring Boot · Spring Security · Hibernate / JPA · SAP ABAP</td>
+  </tr>
+  <tr>
+    <td width="160"><sub><b>DATOS</b></sub></td>
+    <td>PostgreSQL · Supabase · MySQL · Firebase</td>
+  </tr>
+  <tr>
+    <td width="160"><sub><b>MÓVIL Y WEB</b></sub></td>
+    <td>React Native · TypeScript · Pusher</td>
+  </tr>
+  <tr>
+    <td width="160"><sub><b>INFRA Y HERRAMIENTAS</b></sub></td>
+    <td>AWS · Git · S/4HANA · Microcontroladores de 8 bits</td>
+  </tr>
+</table>
+
+<br/>
+
+## Experiencia
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Aura Móvil</b><br/>
+      <sub>Desarrollador Full Stack &nbsp;·&nbsp; ago&nbsp;2025&nbsp;–&nbsp;actual</sub>
+      <p>SaaS multi-tenant para empresas de taxis. Cada empresa tiene sus propios conductores, pasajeros, vehículos y marca sobre una misma plataforma, con sus datos separados.</p>
+      <ul>
+        <li>App de conductor, app de pasajero y panel web de administración por empresa</li>
+        <li>Viajes en tiempo real: ofertas por push, GPS en vivo, chat, calificaciones</li>
+        <li>Integración con microservicios en Node.js sobre AWS</li>
+        <li>Seguridad a nivel de fila por empresa, códigos de activación con hash, bitácora de administradores</li>
+      </ul>
+      <img src="https://img.shields.io/badge/React%20Native-0d0d0d?style=flat-square" alt="React Native"/> <img src="https://img.shields.io/badge/Supabase-0d0d0d?style=flat-square" alt="Supabase"/> <img src="https://img.shields.io/badge/PostgreSQL-0d0d0d?style=flat-square" alt="PostgreSQL"/> <img src="https://img.shields.io/badge/AWS-0d0d0d?style=flat-square" alt="AWS"/>
+    </td>
+    <td width="50%" valign="top">
+      <b>Master Tires</b><br/>
+      <sub>Project Manager / Desarrollador Backend &nbsp;·&nbsp; jun&nbsp;2025&nbsp;–&nbsp;mar&nbsp;2026</sub>
+      <p>Sistema de escritorio con conexión a la nube para gestionar clientes y sus vehículos, analizar su historial y crear promociones personalizadas.</p>
+      <ul>
+        <li>Segmentación de clientes por antigüedad, kilometraje, intereses e historial</li>
+        <li>Validación de licencias y recuperación de contraseña por correo</li>
+        <li>Respaldos automáticos con MySQLDump sincronizados a Supabase Storage</li>
+        <li>Gestión de logs</li>
+      </ul>
+      <img src="https://img.shields.io/badge/Java-0d0d0d?style=flat-square" alt="Java"/> <img src="https://img.shields.io/badge/MySQL-0d0d0d?style=flat-square" alt="MySQL"/> <img src="https://img.shields.io/badge/Supabase-0d0d0d?style=flat-square" alt="Supabase"/>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>ENJOIT Consulting</b><br/>
+      <sub>Analista Técnico SAP ABAP Jr., prácticas &nbsp;·&nbsp; mar&nbsp;2024&nbsp;–&nbsp;may&nbsp;2025</sub>
+      <p>Desarrollo y soporte en SAP S/4HANA para clientes de México y Chile.</p>
+      <ul>
+        <li>Reportes ALV y SmartForms (XML / PDF)</li>
+        <li>Consumo de servicios web REST</li>
+        <li>Proyectos de migración de datos y soporte a cliente retail</li>
+        <li>Documentación técnica y funcional</li>
+      </ul>
+      <img src="https://img.shields.io/badge/SAP%20ABAP-0d0d0d?style=flat-square" alt="SAP ABAP"/> <img src="https://img.shields.io/badge/S%2F4HANA-0d0d0d?style=flat-square" alt="S/4HANA"/>
+    </td>
+    <td width="50%" valign="top">
+      <b>BASPAGPS</b><br/>
+      <sub>Proyecto escolar &nbsp;·&nbsp; INNOVATEC&nbsp;2023</sub>
+      <p>Sistema de monitoreo y detección remota de vehículos con GPS y un microcontrolador de 8 bits.</p>
+      <ul>
+        <li>Primer lugar en la etapa local de INNOVATEC 2023</li>
+        <li>Participación en la etapa regional</li>
+      </ul>
+      <img src="https://img.shields.io/badge/GPS-0d0d0d?style=flat-square" alt="GPS"/> <img src="https://img.shields.io/badge/Microcontroladores-0d0d0d?style=flat-square" alt="Microcontroladores"/>
+    </td>
+  </tr>
+</table>
+
+<br/>
+
+## Educación
+
+**Tecnológico Nacional de México, Campus La Piedad**<br/>
+Ingeniería en Sistemas Computacionales &nbsp;·&nbsp; 2020 – 2024
+
+<sub>Español (nativo) &nbsp;·&nbsp; Inglés (intermedio–avanzado)</sub>
+
+<br/>
+
+## Actividad
+
+<p>
+  <img height="165" src="./profile/stats.svg" alt="GitHub stats"/>
+  <img height="165" src="./profile/top-langs.svg" alt="Top languages"/>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/alexiscelis-dev/alexiscelis-dev/output/snake-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/alexiscelis-dev/alexiscelis-dev/output/snake-light.svg"/>
+  <img alt="Una serpiente comiéndose mi gráfica de contribuciones" src="https://raw.githubusercontent.com/alexiscelis-dev/alexiscelis-dev/output/snake-dark.svg" width="100%"/>
+</picture>
