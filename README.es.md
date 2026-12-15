@@ -1,7 +1,11 @@
 <p align="right"><sub><a href="https://github.com/alexiscelis-dev">English</a> &nbsp;·&nbsp; <b>Español</b></sub></p>
 
 <p align="center">
-  <img src="./assets/terminal-es.svg" alt="Alexis Celis · Software Engineer · Backend Developer" width="100%"/>
+  <a href="https://alexiscelis-dev.github.io/alexiscelis-dev/?lang=es"><img src="./assets/terminal-es.svg" alt="Alexis Celis · Software Engineer · Backend Developer" width="100%"/></a>
+</p>
+
+<p align="center">
+  <a href="https://alexiscelis-dev.github.io/alexiscelis-dev/?lang=es"><img src="https://img.shields.io/badge/%E2%96%B6%20Prueba%20la%20terminal%20interactiva-000000?style=for-the-badge&logo=gnometerminal&logoColor=39D353" alt="Prueba la terminal interactiva"/></a>
 </p>
 
 <p align="center">
