@@ -111,7 +111,7 @@ Hoy formo parte del equipo que construye **Aura Móvil**, una plataforma multi-t
 <table>
   <tr>
     <td width="42%" valign="top">
-      <a href="https://github.com/alexiscelis-dev/master-tires"><img src="https://github.com/alexiscelis-dev/master-tires/blob/main/assets/screenshots/note-pdf.png?raw=true" alt="Master Tires" width="100%"/></a>
+      <a href="https://github.com/alexiscelis-dev/master-tires"><img src="https://github.com/alexiscelis-dev/master-tires/blob/main/assets/hero.png?raw=true" alt="Master Tires" width="100%"/></a>
     </td>
     <td width="58%" valign="top">
       <b>Master Tires</b><br/>
