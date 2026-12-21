@@ -116,7 +116,7 @@ Right now I'm on the team building **Aura Móvil**, a multi-tenant ride-hailing 
     <td width="58%" valign="top">
       <b>Master Tires</b><br/>
       <sub>Desktop app &nbsp;·&nbsp; Production</sub>
-      <p>Management system for a tire shop: customers, vehicles, service notes with PDF output, tire inventory, promotions and backups. I was project manager and backend developer.</p>
+      <p>Management system for an auto repair shop: customers, vehicles, service notes with PDF output, tire inventory, promotions and backups. I was project manager and backend developer.</p>
       <img src="https://img.shields.io/badge/Java-0d0d0d?style=flat-square" alt="Java"/> <img src="https://img.shields.io/badge/Spring%20Boot-0d0d0d?style=flat-square" alt="Spring Boot"/> <img src="https://img.shields.io/badge/JavaFX-0d0d0d?style=flat-square" alt="JavaFX"/> <img src="https://img.shields.io/badge/MySQL-0d0d0d?style=flat-square" alt="MySQL"/> <img src="https://img.shields.io/badge/Supabase-0d0d0d?style=flat-square" alt="Supabase"/><br/><br/>
       <a href="https://alexiscelis-dev.github.io/alexiscelis-dev/master-tires/"><b>Read the project &rarr;</b></a>
     </td>
