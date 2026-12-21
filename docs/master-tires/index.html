@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master Tires · Alexis Celis</title>
+<meta name="description" content="Master Tires: desktop management system for a tire shop, built with Java, Spring Boot and JavaFX. Project write-up and screenshots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--card:#0b0b0b;--line:#1f1f1f;--line2:#2a2a2a;--ink:#e6e6e6;--dim:#9a9a9a;--key:#6b6b6b;--acc:#39d353}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:clip;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+main{max-width:1040px;margin:0 auto;padding:clamp(16px,4vw,48px) clamp(14px,3vw,24px) 64px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+nav b{color:var(--ink);font-weight:400}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:8px 14px;font-size:13px;color:var(--dim)}
+.lang button[aria-pressed=true]{background:#111;color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hero{margin:clamp(28px,6vw,64px) 0 28px}
+.tag{color:var(--acc);font-size:13px}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.05;margin:10px 0 14px;font-weight:700;letter-spacing:-.02em}
+.lead{color:var(--dim);max-width:62ch;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12px;padding:5px 10px;border:1px solid var(--line2);border-radius:6px;background:var(--card);color:var(--ink)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+.win{background:#000;border:1px solid #262626;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.bar{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);position:relative}
+.bar i{width:11px;height:11px;border-radius:50%;display:block}
+.bar span{position:absolute;left:0;right:0;text-align:center;color:var(--key);font-size:12.5px;pointer-events:none}
+.cover{display:block;width:100%;height:auto}
+@media (max-width:820px){.herogrid{grid-template-columns:1fr}}
+.note{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-left:2px solid var(--acc);border-radius:0 8px 8px 0;background:var(--card);color:var(--dim);font-size:13px}
+section{margin-top:clamp(44px,7vw,80px)}
+h2{font-size:13px;font-weight:400;color:var(--acc);margin:0 0 18px;letter-spacing:.04em}
+h2::before{content:"$ ";color:var(--key)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{border:1px solid var(--line2);border-radius:10px;background:var(--card);padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:15px;font-weight:700}
+.card p{margin:0;color:var(--dim);font-size:13.5px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+figure{margin:0}
+figure button{all:unset;cursor:zoom-in;display:block;width:100%;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#000}
+figure button:hover{border-color:var(--acc)}
+figure img{display:block;width:100%;height:auto}
+figcaption{color:var(--dim);font-size:12.5px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--key);width:34%}
+.role li{margin:6px 0;color:var(--dim)}
+.role ul{padding-left:18px;margin:0}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--key);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+dialog{border:1px solid var(--line2);background:#000;padding:0;border-radius:12px;max-width:min(96vw,1400px);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{display:block;width:100%;height:auto}
+dialog form{margin:0;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+dialog button{all:unset;cursor:pointer;color:var(--acc);padding:4px 8px}
+[data-es]{display:none}
+html[lang=es] [data-en]{display:none}
+html[lang=es] [data-es]{display:revert}
+@media (max-width:560px){td:first-child{width:40%}}
+</style>
+</head>
+<body>
+<main>
+<nav>
+  <span><a href="../">alexiscelis-dev</a> / <b>master-tires</b></span>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="en" aria-pressed="true">EN</button>
+    <button type="button" id="es" aria-pressed="false">ES</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="herogrid">
+    <div>
+      <div class="tag" data-en>Desktop app · Production</div>
+      <div class="tag" data-es>Aplicación de escritorio · En producción</div>
+      <h1>Master Tires</h1>
+      <p class="lead" data-en>Management system for a tire shop. Customers, vehicles, service notes with PDF output, tire inventory, promotions and backups, in one desktop app.</p>
+      <p class="lead" data-es>Sistema de gestión para una llantera. Clientes, vehículos, notas de servicio con PDF, inventario de llantas, promociones y respaldos, en una sola aplicación de escritorio.</p>
+      <div class="chips">
+        <span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">JavaFX</span><span class="chip">MySQL</span><span class="chip">Supabase</span><span class="chip">iText</span>
+      </div>
+    </div>
+    <div class="win">
+      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>master-tires</span></div>
+      <img class="cover" src="assets/login-crop.png" alt="Master Tires sign-in screen with the company logo" width="882" height="460">
+    </div>
+  </div>
+  <p class="note" data-en>This page is a showcase. It has screenshots and a write-up, no source code. All data in the images is demo data.</p>
+  <p class="note" data-es>Esta página es una vitrina. Tiene capturas y una descripción, no código fuente. Todos los datos de las imágenes son de demostración.</p>
+</header>
+
+<section>
+  <h2 data-en>what it does</h2><h2 data-es>qué hace</h2>
+  <div class="grid">
+    <div class="card"><h3 data-en>Service notes</h3><h3 data-es>Notas de servicio</h3>
+      <p data-en>Customer, vehicle, fuel level, damage and accessories checklist, services and tires sold. Totals on screen. Paid, pending with a due date, or balance in the customer's favor. Prints as a PDF with original and copy.</p>
+      <p data-es>Cliente, vehículo, nivel de gasolina, lista de daños y accesorios, servicios y llantas vendidas. Totales en pantalla. Pagada, pendiente con fecha límite, o saldo a favor del cliente. Se imprime en PDF con original y copia.</p></div>
+    <div class="card"><h3 data-en>Customers and vehicles</h3><h3 data-es>Clientes y vehículos</h3>
+      <p data-en>Individuals and companies. Each vehicle has a brand, model and category from an editable catalog.</p>
+      <p data-es>Personas y empresas. Cada vehículo tiene marca, modelo y categoría de un catálogo editable.</p></div>
+    <div class="card"><h3 data-en>Tire inventory</h3><h3 data-es>Inventario de llantas</h3>
+      <p data-en>Brand, model, size, load and speed index, stock, purchase and sale price, barcode. Tires are picked from the inventory while writing a note.</p>
+      <p data-es>Marca, modelo, medida, índice de carga y de velocidad, existencias, precio de compra y de venta, código de barras. Las llantas se eligen del inventario al escribir una nota.</p></div>
+    <div class="card"><h3 data-en>Promotions</h3><h3 data-es>Promociones</h3>
+      <p data-en>Discounts by customer or by vehicle, with dates and an image. Expired ones close automatically every night. Applicable customers can be contacted over WhatsApp.</p>
+      <p data-es>Descuentos por cliente o por vehículo, con fechas e imagen. Las vencidas se cierran solas cada noche. A los clientes aplicables se les puede escribir por WhatsApp.</p></div>
+    <div class="card"><h3 data-en>Upcoming services</h3><h3 data-es>Próximos servicios</h3>
+      <p data-en>Customers due for a visit, with a button that opens a WhatsApp message and another to mark the service as done.</p>
+      <p data-es>Clientes que toca atender, con un botón que abre un mensaje de WhatsApp y otro para marcar el servicio como realizado.</p></div>
+    <div class="card"><h3 data-en>Backups and accounts</h3><h3 data-es>Respaldos y cuentas</h3>
+      <p data-en>Asks for a backup when it finds none. MySQL dumps with copies in cloud storage. Supabase sign-in, admin and user roles, license status.</p>
+      <p data-es>Pide un respaldo cuando no encuentra ninguno. Volcados de MySQL con copias en la nube. Inicio de sesión con Supabase, roles de administrador y usuario, estado de licencia.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 data-en>screenshots</h2><h2 data-es>capturas</h2>
+  <div class="shots">
+    <figure><button type="button" data-src="assets/screenshots/note-pdf.png"><img loading="lazy" src="assets/screenshots/note-pdf.png" alt="Service note as a PDF"></button><figcaption data-en>Service note as a PDF, original and copy</figcaption><figcaption data-es>Nota de servicio en PDF, original y copia</figcaption></figure>
+    <figure><button type="button" data-src="assets/screenshots/inventory.png"><img loading="lazy" src="assets/screenshots/inventory.png" alt="Tire inventory"></button><figcaption data-en>Tire inventory</figcaption><figcaption data-es>Inventario de llantas</figcaption></figure>
+    <figure><button type="button" data-src="assets/screenshots/promotions.png"><img loading="lazy" src="assets/screenshots/promotions.png" alt="Promotions"></button><figcaption data-en>Promotions</figcaption><figcaption data-es>Promociones</figcaption></figure>
+    <figure><button type="button" data-src="assets/screenshots/clients.png"><img loading="lazy" src="assets/screenshots/clients.png" alt="Customers"></button><figcaption data-en>Customers</figcaption><figcaption data-es>Clientes</figcaption></figure>
+    <figure><button type="button" data-src="assets/screenshots/vehicles.png"><img loading="lazy" src="assets/screenshots/vehicles.png" alt="Vehicles"></button><figcaption data-en>Vehicles and categories</figcaption><figcaption data-es>Vehículos y categorías</figcaption></figure>
+    <figure><button type="button" data-src="assets/screenshots/next-services.png"><img loading="lazy" src="assets/screenshots/next-services.png" alt="Upcoming services"></button><figcaption data-en>Upcoming services</figcaption><figcaption data-es>Próximos servicios</figcaption></figure>
+    <figure><button type="button" data-src="assets/screenshots/home-backup-reminder.png"><img loading="lazy" src="assets/screenshots/home-backup-reminder.png" alt="Backup reminder on start"></button><figcaption data-en>Backup reminder on start</figcaption><figcaption data-es>Recordatorio de respaldo al iniciar</figcaption></figure>
+    <figure><button type="button" data-src="assets/screenshots/settings.png"><img loading="lazy" src="assets/screenshots/settings.png" alt="Settings and admin menu"></button><figcaption data-en>Settings, profile and backups</figcaption><figcaption data-es>Configuración, perfil y respaldos</figcaption></figure>
+    <figure><button type="button" data-src="assets/screenshots/change-password.png"><img loading="lazy" src="assets/screenshots/change-password.png" alt="Profile settings"></button><figcaption data-en>Profile: password, username and photo</figcaption><figcaption data-es>Perfil: contraseña, usuario y foto</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2 data-en>how it is built</h2><h2 data-es>cómo está hecho</h2>
+  <table>
+    <tr><td data-en>Language, framework</td><td data-en>Java 21, Spring Boot 3.5</td><td data-es>Lenguaje, framework</td><td data-es>Java 21, Spring Boot 3.5</td></tr>
+    <tr><td data-en>Interface</td><td data-en>JavaFX 21, FXML and CSS</td><td data-es>Interfaz</td><td data-es>JavaFX 21, FXML y CSS</td></tr>
+    <tr><td data-en>Data access</td><td data-en>Spring Data JPA, Hibernate</td><td data-es>Acceso a datos</td><td data-es>Spring Data JPA, Hibernate</td></tr>
+    <tr><td data-en>Database</td><td data-en>MySQL 8 (local)</td><td data-es>Base de datos</td><td data-es>MySQL 8 (local)</td></tr>
+    <tr><td data-en>Login, cloud storage</td><td data-en>Supabase (Auth and Storage)</td><td data-es>Inicio de sesión, nube</td><td data-es>Supabase (Auth y Storage)</td></tr>
+    <tr><td data-en>Backups</td><td data-en>MySQL <code>mysqldump</code>, copies in Supabase Storage</td><td data-es>Respaldos</td><td data-es>MySQL <code>mysqldump</code>, copias en Supabase Storage</td></tr>
+    <tr><td data-en>Passwords</td><td data-en>Spring Security, BCrypt</td><td data-es>Contraseñas</td><td data-es>Spring Security, BCrypt</td></tr>
+    <tr><td data-en>Roles</td><td data-en>Administrator and user, with an admin-only area</td><td data-es>Roles</td><td data-es>Administrador y usuario, con un área solo para administradores</td></tr>
+    <tr><td data-en>PDF</td><td data-en>iText 7</td><td data-es>PDF</td><td data-es>iText 7</td></tr>
+    <tr><td data-en>Email</td><td data-en>Resend (password recovery)</td><td data-es>Correo</td><td data-es>Resend (recuperación de contraseña)</td></tr>
+    <tr><td data-en>Build, installer</td><td data-en>Maven, jpackage, Inno Setup</td><td data-es>Compilación, instalador</td><td data-es>Maven, jpackage, Inno Setup</td></tr>
+  </table>
+</section>
+
+<section class="role">
+  <h2 data-en>my role</h2><h2 data-es>mi rol</h2>
+  <ul data-en>
+    <li>Project manager and backend developer.</li>
+    <li>Worked directly with the client, gathered requirements and turned them into tasks.</li>
+    <li>Designed the backend structure and built the backup system.</li>
+    <li>A teammate focused mainly on the interface and also helped with the backend.</li>
+  </ul>
+  <ul data-es>
+    <li>Líder de proyecto y desarrollador backend.</li>
+    <li>Traté directamente con el cliente, levanté los requisitos y los convertí en tareas.</li>
+    <li>Diseñé la estructura del backend y construí el sistema de respaldos.</li>
+    <li>Un compañero se enfocó sobre todo en la interfaz y también ayudó con el backend.</li>
+  </ul>
+</section>
+
+<footer>
+  <span data-en>Master Tires name and logo are used because the system was built for them. Customers, vehicles, notes and prices are invented.</span>
+  <span data-es>El nombre y el logo de Master Tires se usan porque el sistema se hizo para ellos. Los clientes, vehículos, notas y precios son inventados.</span>
+  <a href="https://github.com/alexiscelis-dev">github.com/alexiscelis-dev</a>
+</footer>
+</main>
+
+<dialog id="dlg"><img id="big" alt=""><form method="dialog"><span id="cap"></span><button>Close</button></form></dialog>
+<script>
+(function(){
+  var h=document.documentElement,en=document.getElementById('en'),es=document.getElementById('es');
+  function set(l){h.lang=l;en.setAttribute('aria-pressed',l==='en');es.setAttribute('aria-pressed',l==='es');try{localStorage.setItem('mt-lang',l)}catch(e){}}
+  var s='en';try{s=localStorage.getItem('mt-lang')||((navigator.language||'').slice(0,2)==='es'?'es':'en')}catch(e){}
+  set(s);en.onclick=function(){set('en')};es.onclick=function(){set('es')};
+  var d=document.getElementById('dlg'),b=document.getElementById('big'),c=document.getElementById('cap');
+  document.querySelectorAll('figure button').forEach(function(x){x.onclick=function(){var i=x.querySelector('img');b.src=x.dataset.src;b.alt=i.alt;c.textContent=i.alt;d.showModal()}});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+})();
+</script>
+</body>
+</html>
