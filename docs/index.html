@@ -75,7 +75,7 @@ const T = {
     hint: 'Type a command or click one above. Try ac info.',
     nf: c => `command not found: ${c}. Type ac help to see the commands.`,
     help: [
-      ['ac info', 'who I am'], ['ac now', 'what I am working on'], ['ac exp', 'work experience'],
+      ['ac info', 'who I am'], ['ac now', 'what I am working on'], ['ac exp', 'work experience'], ['ac projects', 'projects'],
       ['ac edu', 'education'], ['ac awards', 'awards'], ['ac stack', 'tech stack'],
       ['ac langs', 'languages'], ['ac social', 'where to find me'], ['ac hire', 'work with me'],
       ['ac --version', 'version'], ['ac lang es', 'cambiar a español'], ['clear', 'clear the screen'],
@@ -84,6 +84,7 @@ const T = {
     now: [['working', 'Full Stack Developer @ Aura Móvil'], ['building', 'multi-tenant ride-hailing SaaS for taxi companies'],
           ['', 'driver app, passenger app and web admin per company'], ['', 'real-time trips, live GPS, chat, row-level security']],
     exp: [['2025-now', 'Aura Móvil', 'full stack developer'], ['2025-2026', 'Master Tires', 'PM / backend developer'], ['2024-2025', 'ENJOIT Consulting', 'jr. SAP ABAP analyst']],
+    projects: [['Master Tires', 'desktop system for a tire shop · Java, Spring Boot, JavaFX, MySQL, Supabase', 'https://github.com/alexiscelis-dev/master-tires']],
     edu: [['school', 'Tecnológico Nacional de México, Campus La Piedad', ''], ['degree', 'Computer Systems Engineering', '2020-2024'],
           ['award', '1st place INNOVATEC 2023', 'local stage · regional participation'], ['project', 'BASPAGPS', 'remote vehicle monitoring and detection with GPS and a microcontroller']],
     awards: [['2023', '1st place INNOVATEC', 'local stage · BASPAGPS, GPS vehicle monitoring']],
@@ -97,7 +98,7 @@ const T = {
     hint: 'Escribe un comando o da clic en uno de arriba. Prueba ac info.',
     nf: c => `comando no encontrado: ${c}. Escribe ac help para ver los comandos.`,
     help: [
-      ['ac info', 'quién soy'], ['ac now', 'en qué trabajo ahora'], ['ac exp', 'experiencia'],
+      ['ac info', 'quién soy'], ['ac now', 'en qué trabajo ahora'], ['ac exp', 'experiencia'], ['ac projects', 'proyectos'],
       ['ac edu', 'educación'], ['ac awards', 'premios'], ['ac stack', 'tecnologías'],
       ['ac langs', 'idiomas'], ['ac social', 'dónde encontrarme'], ['ac hire', 'trabajemos juntos'],
       ['ac --version', 'versión'], ['ac lang en', 'switch to English'], ['clear', 'limpiar la pantalla'],
@@ -106,6 +107,7 @@ const T = {
     now: [['trabajo', 'Desarrollador Full Stack @ Aura Móvil'], ['proyecto', 'SaaS multi-tenant de transporte para taxis'],
           ['', 'app de conductor, app de pasajero y panel web por empresa'], ['', 'viajes en tiempo real, GPS en vivo, chat, seguridad por fila']],
     exp: [['2025-hoy', 'Aura Móvil', 'desarrollador full stack'], ['2025-2026', 'Master Tires', 'PM / desarrollador backend'], ['2024-2025', 'ENJOIT Consulting', 'analista SAP ABAP jr.']],
+    projects: [['Master Tires', 'sistema de escritorio para una llantera · Java, Spring Boot, JavaFX, MySQL, Supabase', 'https://github.com/alexiscelis-dev/master-tires']],
     edu: [['escuela', 'Tecnológico Nacional de México, Campus La Piedad', ''], ['carrera', 'Ingeniería en Sistemas Computacionales', '2020-2024'],
           ['premio', '1er lugar INNOVATEC 2023', 'etapa local · participación regional'], ['proyecto', 'BASPAGPS', 'monitoreo y detección remota de vehículos con GPS y microcontrolador']],
     awards: [['2023', '1er lugar INNOVATEC', 'etapa local · BASPAGPS, monitoreo vehicular con GPS']],
@@ -121,7 +123,7 @@ const SOCIAL = [
   ['@', 'alexiscelis.dev@gmail.com', 'mailto:alexiscelis.dev@gmail.com'],
 ];
 const STACK = ['java  spring-boot  spring-security  jpa  postgresql  supabase  mysql', 'react-native  typescript  firebase  pusher  aws  sap-abap'];
-const CHIPS = ['help', 'info', 'now', 'exp', 'edu', 'awards', 'stack', 'langs', 'social', 'hire'];
+const CHIPS = ['help', 'info', 'now', 'exp', 'projects', 'edu', 'awards', 'stack', 'langs', 'social', 'hire'];
 
 const out = document.getElementById('out'), inp = document.getElementById('in'), form = document.getElementById('f');
 const hist = []; let hi = 0;
@@ -145,6 +147,10 @@ const RUN = {
   info: t => t.info.forEach(r => kv(...r)),
   now: t => t.now.forEach(r => kv(...r)),
   exp: t => t.exp.forEach(([y, n, r]) => line(el('span', 'k', y), el('span', 'b', n), el('span', 'd', '  ' + r))),
+  projects: t => t.projects.forEach(([n, d, href]) => {
+    const a = el('a', 'b', n); a.href = href; a.target = '_blank'; a.rel = 'noopener';
+    line(a, el('span', 'd', '  ' + d));
+  }),
   edu: t => t.edu.forEach(([y, n, r]) => line(el('span', 'k', y), el('span', 'b', n), ...(r ? [el('span', 'd', '  ' + r)] : []))),
   awards: t => t.awards.forEach(([y, n, r]) => line(el('span', 'k', y), el('span', 'b', n), el('span', 'd', '  ' + r))),
   stack: () => STACK.forEach(s => line(el('span', 'a', s))),

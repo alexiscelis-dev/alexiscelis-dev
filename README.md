@@ -67,13 +67,13 @@ Right now I'm on the team building **Aura Móvil**, a multi-tenant ride-hailing 
     </td>
     <td width="50%" valign="top">
       <b>Master Tires</b><br/>
-      <sub>Project Manager / Backend Developer &nbsp;·&nbsp; Jun&nbsp;2025&nbsp;–&nbsp;Mar&nbsp;2026</sub>
-      <p>Desktop system with cloud sync to manage customers and their vehicles, analyze history and build targeted promotions.</p>
+      <sub>Project Manager / Backend Developer &nbsp;·&nbsp; Jul&nbsp;2025&nbsp;–&nbsp;Jun&nbsp;2026</sub>
+      <p>Desktop system with cloud sync to manage customers, their vehicles and service history, and to run targeted promotions.</p>
       <ul>
-        <li>Customer segmentation by tenure, mileage, interests and history</li>
+        <li>Targeted promotions by customer or by vehicle</li>
         <li>License validation and password recovery by email</li>
         <li>Automated MySQL dumps synced to Supabase Storage</li>
-        <li>Log management</li>
+        <li>Backup log export from the admin panel</li>
       </ul>
       <img src="https://img.shields.io/badge/Java-0d0d0d?style=flat-square" alt="Java"/> <img src="https://img.shields.io/badge/MySQL-0d0d0d?style=flat-square" alt="MySQL"/> <img src="https://img.shields.io/badge/Supabase-0d0d0d?style=flat-square" alt="Supabase"/>
     </td>
@@ -100,6 +100,25 @@ Right now I'm on the team building **Aura Móvil**, a multi-tenant ride-hailing 
         <li>Competed at the regional stage</li>
       </ul>
       <img src="https://img.shields.io/badge/GPS-0d0d0d?style=flat-square" alt="GPS"/> <img src="https://img.shields.io/badge/Microcontrollers-0d0d0d?style=flat-square" alt="Microcontrollers"/>
+    </td>
+  </tr>
+</table>
+
+<br/>
+
+## Projects
+
+<table>
+  <tr>
+    <td width="42%" valign="top">
+      <a href="https://github.com/alexiscelis-dev/master-tires"><img src="https://github.com/alexiscelis-dev/master-tires/blob/main/assets/screenshots/note-pdf.png?raw=true" alt="Master Tires" width="100%"/></a>
+    </td>
+    <td width="58%" valign="top">
+      <b>Master Tires</b><br/>
+      <sub>Desktop app &nbsp;·&nbsp; Production</sub>
+      <p>Management system for a tire shop: customers, vehicles, service notes with PDF output, tire inventory, promotions and backups. I was project manager and backend developer.</p>
+      <img src="https://img.shields.io/badge/Java-0d0d0d?style=flat-square" alt="Java"/> <img src="https://img.shields.io/badge/Spring%20Boot-0d0d0d?style=flat-square" alt="Spring Boot"/> <img src="https://img.shields.io/badge/JavaFX-0d0d0d?style=flat-square" alt="JavaFX"/> <img src="https://img.shields.io/badge/MySQL-0d0d0d?style=flat-square" alt="MySQL"/> <img src="https://img.shields.io/badge/Supabase-0d0d0d?style=flat-square" alt="Supabase"/><br/><br/>
+      <a href="https://github.com/alexiscelis-dev/master-tires"><b>Read the project &rarr;</b></a>
     </td>
   </tr>
 </table>

@@ -67,13 +67,13 @@ Hoy formo parte del equipo que construye **Aura Móvil**, una plataforma multi-t
     </td>
     <td width="50%" valign="top">
       <b>Master Tires</b><br/>
-      <sub>Project Manager / Desarrollador Backend &nbsp;·&nbsp; jun&nbsp;2025&nbsp;–&nbsp;mar&nbsp;2026</sub>
-      <p>Sistema de escritorio con conexión a la nube para gestionar clientes y sus vehículos, analizar su historial y crear promociones personalizadas.</p>
+      <sub>Project Manager / Desarrollador Backend &nbsp;·&nbsp; jul&nbsp;2025&nbsp;–&nbsp;jun&nbsp;2026</sub>
+      <p>Sistema de escritorio con conexión a la nube para gestionar clientes, sus vehículos y su historial de servicios, y para lanzar promociones dirigidas.</p>
       <ul>
-        <li>Segmentación de clientes por antigüedad, kilometraje, intereses e historial</li>
+        <li>Promociones dirigidas por cliente o por vehículo</li>
         <li>Validación de licencias y recuperación de contraseña por correo</li>
         <li>Respaldos automáticos con MySQLDump sincronizados a Supabase Storage</li>
-        <li>Gestión de logs</li>
+        <li>Exportación de logs de respaldos desde el panel de administrador</li>
       </ul>
       <img src="https://img.shields.io/badge/Java-0d0d0d?style=flat-square" alt="Java"/> <img src="https://img.shields.io/badge/MySQL-0d0d0d?style=flat-square" alt="MySQL"/> <img src="https://img.shields.io/badge/Supabase-0d0d0d?style=flat-square" alt="Supabase"/>
     </td>
@@ -100,6 +100,25 @@ Hoy formo parte del equipo que construye **Aura Móvil**, una plataforma multi-t
         <li>Participación en la etapa regional</li>
       </ul>
       <img src="https://img.shields.io/badge/GPS-0d0d0d?style=flat-square" alt="GPS"/> <img src="https://img.shields.io/badge/Microcontroladores-0d0d0d?style=flat-square" alt="Microcontroladores"/>
+    </td>
+  </tr>
+</table>
+
+<br/>
+
+## Proyectos
+
+<table>
+  <tr>
+    <td width="42%" valign="top">
+      <a href="https://github.com/alexiscelis-dev/master-tires"><img src="https://github.com/alexiscelis-dev/master-tires/blob/main/assets/screenshots/note-pdf.png?raw=true" alt="Master Tires" width="100%"/></a>
+    </td>
+    <td width="58%" valign="top">
+      <b>Master Tires</b><br/>
+      <sub>Aplicación de escritorio &nbsp;·&nbsp; En producción</sub>
+      <p>Sistema de gestión para una llantera: clientes, vehículos, notas de servicio con PDF, inventario de llantas, promociones y respaldos. Fui líder de proyecto y desarrollador backend.</p>
+      <img src="https://img.shields.io/badge/Java-0d0d0d?style=flat-square" alt="Java"/> <img src="https://img.shields.io/badge/Spring%20Boot-0d0d0d?style=flat-square" alt="Spring Boot"/> <img src="https://img.shields.io/badge/JavaFX-0d0d0d?style=flat-square" alt="JavaFX"/> <img src="https://img.shields.io/badge/MySQL-0d0d0d?style=flat-square" alt="MySQL"/> <img src="https://img.shields.io/badge/Supabase-0d0d0d?style=flat-square" alt="Supabase"/><br/><br/>
+      <a href="https://github.com/alexiscelis-dev/master-tires"><b>Ver el proyecto &rarr;</b></a>
     </td>
   </tr>
 </table>
