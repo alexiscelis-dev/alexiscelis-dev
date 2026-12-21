@@ -16,13 +16,13 @@
 
 <br/>
 
-I'm a backend developer based in La Piedad, Michoacán. Most of my work is in **Java and Spring Boot**, **PostgreSQL / Supabase** and **React Native**, and I enjoy the parts of a system nobody sees: data models, access control and the services in between.
-
-Right now I'm on the team building **Aura Móvil**, a multi-tenant ride-hailing platform for taxi companies. Before that I led the backend of a customer management system for an auto service business, and spent a year on SAP S/4HANA projects as an ABAP intern.
+> I'm a backend developer based in La Piedad, Michoacán. Most of my work is in **Java and Spring Boot**, **PostgreSQL / Supabase** and **React Native**, and I enjoy the parts of a system nobody sees: data models, access control and the services in between.
+>
+> Right now I'm on the team building **Aura Móvil**, a multi-tenant ride-hailing platform for taxi companies. Before that I led the backend of a customer management system for an auto service business, and spent a year on SAP S/4HANA projects as an ABAP intern.
 
 <br/>
 
-## Stack
+## <img src="./assets/bar.svg" width="4" height="22" alt=""/>&nbsp;&nbsp;Stack
 
 <p>
   <img src="https://skillicons.dev/icons?i=java,spring,hibernate,postgres,supabase,mysql,firebase,ts,react,nodejs,aws,git&theme=dark" alt="Java, Spring, Hibernate, PostgreSQL, Supabase, MySQL, Firebase, TypeScript, React, Node.js, AWS, Git"/>
@@ -30,32 +30,34 @@ Right now I'm on the team building **Aura Móvil**, a multi-tenant ride-hailing 
 
 <table>
   <tr>
-    <td width="160"><sub><b>BACKEND</b></sub></td>
+    <td width="170" valign="middle"><img src="https://img.shields.io/badge/BACKEND-0d0d0d?style=flat-square" alt="BACKEND"/></td>
     <td>Java · Spring Boot · Spring Security · Hibernate / JPA · SAP ABAP</td>
   </tr>
   <tr>
-    <td width="160"><sub><b>DATA</b></sub></td>
+    <td width="170" valign="middle"><img src="https://img.shields.io/badge/DATA-0d0d0d?style=flat-square" alt="DATA"/></td>
     <td>PostgreSQL · Supabase · MySQL · Firebase</td>
   </tr>
   <tr>
-    <td width="160"><sub><b>MOBILE &AMP; WEB</b></sub></td>
+    <td width="170" valign="middle"><img src="https://img.shields.io/badge/MOBILE%20%26%20WEB-0d0d0d?style=flat-square" alt="MOBILE & WEB"/></td>
     <td>React Native · TypeScript · Pusher</td>
   </tr>
   <tr>
-    <td width="160"><sub><b>INFRA &AMP; TOOLS</b></sub></td>
+    <td width="170" valign="middle"><img src="https://img.shields.io/badge/INFRA%20%26%20TOOLS-0d0d0d?style=flat-square" alt="INFRA & TOOLS"/></td>
     <td>AWS · Git · S/4HANA · 8-bit microcontrollers</td>
   </tr>
 </table>
 
 <br/>
 
-## Experience
+## <img src="./assets/bar.svg" width="4" height="22" alt=""/>&nbsp;&nbsp;Experience
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <b>Aura Móvil</b><br/>
-      <sub>Full Stack Developer &nbsp;·&nbsp; Aug&nbsp;2025&nbsp;–&nbsp;present</sub>
+    <td width="210" valign="top">
+      <sub><b>Aug&nbsp;2025&nbsp;–&nbsp;present</b><br/>Full Stack Developer</sub>
+    </td>
+    <td valign="top">
+      <b>Aura Móvil</b>
       <p>Multi-tenant SaaS for taxi companies. Each company gets its own drivers, passengers, vehicles and branding on a shared platform, with its data kept separate.</p>
       <ul>
         <li>Driver app, passenger app and a web admin panel per company</li>
@@ -65,9 +67,13 @@ Right now I'm on the team building **Aura Móvil**, a multi-tenant ride-hailing 
       </ul>
       <img src="https://img.shields.io/badge/React%20Native-0d0d0d?style=flat-square" alt="React Native"/> <img src="https://img.shields.io/badge/Supabase-0d0d0d?style=flat-square" alt="Supabase"/> <img src="https://img.shields.io/badge/PostgreSQL-0d0d0d?style=flat-square" alt="PostgreSQL"/> <img src="https://img.shields.io/badge/AWS-0d0d0d?style=flat-square" alt="AWS"/>
     </td>
-    <td width="50%" valign="top">
-      <b>Master Tires</b><br/>
-      <sub>Project Manager / Backend Developer &nbsp;·&nbsp; Jul&nbsp;2025&nbsp;–&nbsp;Jun&nbsp;2026</sub>
+  </tr>
+  <tr>
+    <td width="210" valign="top">
+      <sub><b>Jul&nbsp;2025&nbsp;–&nbsp;Jun&nbsp;2026</b><br/>Project Manager / Backend Developer</sub>
+    </td>
+    <td valign="top">
+      <b>Master Tires</b>
       <p>Desktop system with cloud sync to manage customers, their vehicles and service history, and to run targeted promotions.</p>
       <ul>
         <li>Targeted promotions by customer or by vehicle</li>
@@ -79,9 +85,11 @@ Right now I'm on the team building **Aura Móvil**, a multi-tenant ride-hailing 
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <b>ENJOIT Consulting</b><br/>
-      <sub>Jr. SAP ABAP Technical Analyst, internship &nbsp;·&nbsp; Mar&nbsp;2024&nbsp;–&nbsp;May&nbsp;2025</sub>
+    <td width="210" valign="top">
+      <sub><b>Mar&nbsp;2024&nbsp;–&nbsp;May&nbsp;2025</b><br/>Jr. SAP ABAP Technical Analyst, internship</sub>
+    </td>
+    <td valign="top">
+      <b>ENJOIT Consulting</b>
       <p>Development and support on SAP S/4HANA for clients in Mexico and Chile.</p>
       <ul>
         <li>ALV reports and SmartForms (XML / PDF)</li>
@@ -91,9 +99,13 @@ Right now I'm on the team building **Aura Móvil**, a multi-tenant ride-hailing 
       </ul>
       <img src="https://img.shields.io/badge/SAP%20ABAP-0d0d0d?style=flat-square" alt="SAP ABAP"/> <img src="https://img.shields.io/badge/S%2F4HANA-0d0d0d?style=flat-square" alt="S/4HANA"/>
     </td>
-    <td width="50%" valign="top">
-      <b>BASPAGPS</b><br/>
-      <sub>School project &nbsp;·&nbsp; INNOVATEC&nbsp;2023</sub>
+  </tr>
+  <tr>
+    <td width="210" valign="top">
+      <sub><b>INNOVATEC&nbsp;2023</b><br/>School project</sub>
+    </td>
+    <td valign="top">
+      <b>BASPAGPS</b>
       <p>Remote vehicle monitoring and detection system using GPS and an 8-bit microcontroller.</p>
       <ul>
         <li>First place at the local stage of INNOVATEC 2023</li>
@@ -106,7 +118,7 @@ Right now I'm on the team building **Aura Móvil**, a multi-tenant ride-hailing 
 
 <br/>
 
-## Projects
+## <img src="./assets/bar.svg" width="4" height="22" alt=""/>&nbsp;&nbsp;Projects
 
 <table>
   <tr>
@@ -127,16 +139,24 @@ Right now I'm on the team building **Aura Móvil**, a multi-tenant ride-hailing 
 
 <br/>
 
-## Education
+## <img src="./assets/bar.svg" width="4" height="22" alt=""/>&nbsp;&nbsp;Education
 
-**Tecnológico Nacional de México, Campus La Piedad**<br/>
-B.S. Computer Systems Engineering &nbsp;·&nbsp; 2020 – 2024
-
-<sub>Spanish (native) &nbsp;·&nbsp; English (intermediate–advanced)</sub>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Tecnológico Nacional de México, Campus La Piedad</b><br/>
+      <sub>B.S. Computer Systems Engineering &nbsp;·&nbsp; 2020 – 2024</sub>
+    </td>
+    <td width="50%" valign="top">
+      <b>Languages</b><br/>
+      <sub>Spanish (native) &nbsp;·&nbsp; English (intermediate–advanced)</sub>
+    </td>
+  </tr>
+</table>
 
 <br/>
 
-## Activity
+## <img src="./assets/bar.svg" width="4" height="22" alt=""/>&nbsp;&nbsp;Activity
 
 <p>
   <img height="165" src="./profile/stats.svg" alt="GitHub stats"/>
