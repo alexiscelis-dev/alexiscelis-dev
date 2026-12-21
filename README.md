@@ -111,7 +111,7 @@ Right now I'm on the team building **Aura Móvil**, a multi-tenant ride-hailing 
 <table>
   <tr>
     <td width="42%" valign="top">
-      <a href="https://alexiscelis-dev.github.io/alexiscelis-dev/master-tires/"><img src="https://github.com/alexiscelis-dev/alexiscelis-dev/blob/main/docs/master-tires/assets/hero.png?raw=true" alt="Master Tires" width="100%"/></a>
+      <a href="https://alexiscelis-dev.github.io/alexiscelis-dev/master-tires/"><img src="https://github.com/alexiscelis-dev/alexiscelis-dev/blob/main/master-tires/assets/hero.png?raw=true" alt="Master Tires" width="100%"/></a>
     </td>
     <td width="58%" valign="top">
       <b>Master Tires</b><br/>
