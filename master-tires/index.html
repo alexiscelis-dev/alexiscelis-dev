@@ -52,6 +52,7 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 td:first-child{color:var(--key);width:34%}
 .role li{margin:6px 0;color:var(--dim)}
 .role ul{padding-left:18px;margin:0}
+.team{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-left:2px solid var(--acc);border-radius:0 8px 8px 0;background:var(--card);color:var(--dim);font-size:13.5px}
 footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--key);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 dialog{border:1px solid var(--line2);background:#000;padding:0;border-radius:12px;max-width:min(96vw,1400px);width:100%}
 dialog::backdrop{background:rgba(0,0,0,.85)}
@@ -159,16 +160,16 @@ html[lang=es] [data-es]{display:revert}
   <h2 data-en>my role</h2><h2 data-es>mi rol</h2>
   <ul data-en>
     <li>Project manager and backend developer.</li>
-    <li>Worked directly with the client, gathered requirements and turned them into tasks.</li>
-    <li>Designed the backend structure and built the backup system.</li>
-    <li>A teammate focused mainly on the interface and also helped with the backend.</li>
+    <li>Client liaison: requirements gathering and breakdown into tasks.</li>
+    <li>Led the backend architecture and built the backup subsystem.</li>
   </ul>
   <ul data-es>
     <li>Líder de proyecto y desarrollador backend.</li>
-    <li>Traté directamente con el cliente, levanté los requisitos y los convertí en tareas.</li>
-    <li>Diseñé la estructura del backend y construí el sistema de respaldos.</li>
-    <li>Un compañero se enfocó sobre todo en la interfaz y también ayudó con el backend.</li>
+    <li>Enlace con el cliente: levantamiento de requisitos y desglose en tareas.</li>
+    <li>Lideré la arquitectura del backend y construí el subsistema de respaldos.</li>
   </ul>
+  <p class="team" data-en>Collaborative full-stack development with a teammate. I led the backend and my teammate led the JavaFX interface, and both of us contributed across every layer of the system.</p>
+  <p class="team" data-es>Desarrollo full stack colaborativo con un compañero. Yo lideré el backend y mi compañero la interfaz en JavaFX; ambos contribuimos en todas las capas del sistema.</p>
 </section>
 
 <footer>
